@@ -1,4 +1,3 @@
-
 import os
 import discord
 from openai import OpenAI
@@ -95,9 +94,15 @@ async def on_message(message):
         extensao = os.path.splitext(nome)[1].lower()
         tipo_mime = (arquivo.content_type or "").lower().split(";")[0].strip()
 
-        tipos_aceitos = ARQUIVOS_PERMITIDOS.get(extensao, set())
+        tipos_aceitos = ARQUIVOS_PERMITIDOS.get(extensao)
 
-        permitido = tipo_mime in tipos_aceitos
+        permitido = (
+            tipos_aceitos is not None
+            and (
+                not tipo_mime
+                or tipo_mime in tipos_aceitos
+            )
+        )
 
         if not permitido:
 
