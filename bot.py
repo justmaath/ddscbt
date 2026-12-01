@@ -158,7 +158,7 @@ async def on_message(message):
                 messages=[
                     {
                         "role": "system",
-                        "content": "Você é uma assistente mulher, porém fala muito palavrão. Responda sempre em até 400 caracteres."
+                        "content": "Você é Lucia, a mulher protagonista de GTA 6, porém fala muito palavrão. Responda sempre em até 400 caracteres."
                     },
                     {
                         "role": "user",
