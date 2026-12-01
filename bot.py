@@ -96,13 +96,17 @@ async def on_message(message):
 
         tipos_aceitos = ARQUIVOS_PERMITIDOS.get(extensao)
 
-        permitido = (
-            tipos_aceitos is not None
-            and (
-                not tipo_mime
-                or tipo_mime in tipos_aceitos
+        # PNG é sempre permitido, independentemente do MIME
+        if extensao == ".png":
+            permitido = True
+        else:
+            permitido = (
+                tipos_aceitos is not None
+                and (
+                    not tipo_mime
+                    or tipo_mime in tipos_aceitos
+                )
             )
-        )
 
         if not permitido:
 
