@@ -20,6 +20,7 @@ client_ai = OpenAI(
 # ========== SEGURANÇA DE ARQUIVOS ==========
 
 ARQUIVOS_PERMITIDOS = {
+    # Imagens
     ".jpg": {"image/jpeg"},
     ".jpeg": {"image/jpeg"},
     ".jfif": {"image/jpeg"},
@@ -27,14 +28,29 @@ ARQUIVOS_PERMITIDOS = {
     ".gif": {"image/gif"},
     ".webp": {"image/webp"},
     ".avif": {"image/avif"},
-    ".torrent": {"image/torrent"},
-    ".mp3": {"image/mp3"},
-    ".wav": {"image/wav"},
-    
+
+    # Vídeos
     ".mp4": {"video/mp4"},
     ".mov": {"video/quicktime"},
     ".webm": {"video/webm"},
     ".m4v": {"video/x-m4v", "video/mp4"},
+
+    # Áudios
+    ".mp3": {"audio/mpeg", "audio/mp3"},
+    ".wav": {"audio/wav", "audio/x-wav", "audio/wave"},
+    ".ogg": {"audio/ogg", "application/ogg"},
+    ".opus": {"audio/opus", "audio/ogg"},
+    ".flac": {"audio/flac", "audio/x-flac"},
+    ".aac": {"audio/aac", "audio/x-aac"},
+    ".m4a": {"audio/mp4", "audio/x-m4a"},
+    ".wma": {"audio/x-ms-wma"},
+    ".aiff": {"audio/aiff", "audio/x-aiff"},
+    ".aif": {"audio/aiff", "audio/x-aiff"},
+    ".mid": {"audio/midi", "audio/x-midi"},
+    ".midi": {"audio/midi", "audio/x-midi"},
+
+    # Torrents
+    ".torrent": {"application/x-bittorrent"},
 }
 
 # ===========================================
@@ -99,9 +115,18 @@ async def on_message(message):
 
         tipos_aceitos = ARQUIVOS_PERMITIDOS.get(extensao)
 
-        # PNG é sempre permitido, independentemente do MIME
+        # PNG sempre permitido
         if extensao == ".png":
             permitido = True
+
+        # Torrent permitido mesmo com MIME vazio
+        elif extensao == ".torrent":
+            permitido = (
+                not tipo_mime
+                or tipo_mime in tipos_aceitos
+            )
+
+        # Demais formatos
         else:
             permitido = (
                 tipos_aceitos is not None
@@ -125,7 +150,7 @@ async def on_message(message):
 
                 await message.channel.send(
                     f"⚠️ {message.author.mention}, seu arquivo foi removido!\n"
-                    f"Este servidor permite somente fotos e vídeos.",
+                    f"Este servidor permite somente imagens, vídeos, áudios e torrents.",
                     delete_after=10
                 )
 
