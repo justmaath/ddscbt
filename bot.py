@@ -27,7 +27,10 @@ ARQUIVOS_PERMITIDOS = {
     ".gif": {"image/gif"},
     ".webp": {"image/webp"},
     ".avif": {"image/avif"},
-
+    ".torrent": {"image/torrent"},
+    ".mp3": {"image/mp3"},
+    ".wav": {"image/wav"},
+    
     ".mp4": {"video/mp4"},
     ".mov": {"video/quicktime"},
     ".webm": {"video/webm"},
